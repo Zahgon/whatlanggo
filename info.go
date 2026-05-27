@@ -2,7 +2,7 @@ package whatlanggo
 
 import "unicode"
 
-//Info represents a full outcome of language detection.
+// Info represents a full outcome of language detection.
 type Info struct {
 	Lang       Lang
 	Script     *unicode.RangeTable
@@ -10,6 +10,4 @@ type Info struct {
 }
 
 // IsReliable returns true if Confidence is greater than the Reliable Confidence Threshold
-func (info *Info) IsReliable() bool {
-	return info.Confidence > ReliableConfidenceThreshold
-}
+func (info *Info) IsReliable() bool { _ = "STUB: not implemented"; return false }

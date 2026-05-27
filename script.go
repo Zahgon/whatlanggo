@@ -37,82 +37,17 @@ var Scripts = map[*unicode.RangeTable]string{
 }
 
 // DetectScript returns only the script of the given text.
-func DetectScript(text string) *unicode.RangeTable {
-	halfLen := len(text) / 2
+func DetectScript(text string) *unicode.RangeTable { _ = "STUB: not implemented"; return nil }
 
-	scriptCounter := []scriptCounter{
-		{isLatin, unicode.Latin, 0},
-		{isCyrillic, unicode.Cyrillic, 0},
-		{isArabic, unicode.Arabic, 0},
-		{isDevanagari, unicode.Devanagari, 0},
-		{isHiraganaKatakana, _HiraganaKatakana, 0},
-		{isEthiopic, unicode.Ethiopic, 0},
-		{isHebrew, unicode.Hebrew, 0},
-		{isBengali, unicode.Bengali, 0},
-		{isGeorgian, unicode.Georgian, 0},
-		{isHan, unicode.Han, 0},
-		{isHangul, unicode.Hangul, 0},
-		{isGreek, unicode.Greek, 0},
-		{isKannada, unicode.Kannada, 0},
-		{isTamil, unicode.Tamil, 0},
-		{isThai, unicode.Thai, 0},
-		{isGujarati, unicode.Gujarati, 0},
-		{isGurmukhi, unicode.Gurmukhi, 0},
-		{isTelugu, unicode.Telugu, 0},
-		{isMalayalam, unicode.Malayalam, 0},
-		{isOriya, unicode.Oriya, 0},
-		{isMyanmar, unicode.Myanmar, 0},
-		{isSinhala, unicode.Sinhala, 0},
-		{isKhmer, unicode.Khmer, 0},
-	}
+//if script is found, move it closer to the front so that it be checked first.
 
-	for _, ch := range text {
-		if isStopChar(ch) {
-			continue
-		}
+//find the script that occurs the most in the text and return it.
 
-		for i, sc := range scriptCounter {
-			if sc.checkFunc(ch) {
-				scriptCounter[i].count++
-				if scriptCounter[i].count > halfLen {
-					return sc.script
-				}
+//if no valid script is detected, return nil.
 
-				//if script is found, move it closer to the front so that it be checked first.
-				if i > 0 {
-					scriptCounter[i], scriptCounter[i-1] = scriptCounter[i-1], scriptCounter[i]
-				}
-			}
-		}
-	}
-
-	//find the script that occurs the most in the text and return it.
-	jpCount := 0
-	max := 0
-	maxScript := &unicode.RangeTable{}
-	for _, script := range scriptCounter {
-		if script.count > max {
-			max = script.count
-			maxScript = script.script
-			if script.script == _HiraganaKatakana {
-				jpCount = max
-			}
-		}
-	}
-
-	switch {
-	case max == 0:
-		//if no valid script is detected, return nil.
-		return nil
-	case max != 0 && (maxScript == unicode.Han && jpCount > 0):
-		// If Hiragana or Katakana is included, even if judged as Mandarin,
-		// it is regarded as Japanese. Japanese uses Kanji (unicode.Han)
-		// in addition to Hiragana and Katakana.
-		return _HiraganaKatakana
-	default:
-		return maxScript
-	}
-}
+// If Hiragana or Katakana is included, even if judged as Mandarin,
+// it is regarded as Japanese. Japanese uses Kanji (unicode.Han)
+// in addition to Hiragana and Katakana.
 
 var isCyrillic = func(r rune) bool {
 	return unicode.Is(unicode.Cyrillic, r)

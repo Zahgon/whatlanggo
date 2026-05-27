@@ -92,316 +92,43 @@ const (
 )
 
 // CodeToLang gets enum by ISO 639-3 code as a string.
-func CodeToLang(code string) Lang {
-	lang := map[string]Lang{
-		"afr": Afr,
-		"aka": Aka,
-		"amh": Amh,
-		"arb": Arb,
-		"azj": Azj,
-		"bel": Bel,
-		"ben": Ben,
-		"bho": Bho,
-		"bul": Bul,
-		"ceb": Ceb,
-		"ces": Ces,
-		"cmn": Cmn,
-		"dan": Dan,
-		"deu": Deu,
-		"ell": Ell,
-		"eng": Eng,
-		"epo": Epo,
-		"est": Est,
-		"fin": Fin,
-		"fra": Fra,
-		"guj": Guj,
-		"hat": Hat,
-		"hau": Hau,
-		"heb": Heb,
-		"hin": Hin,
-		"hrv": Hrv,
-		"hun": Hun,
-		"ibo": Ibo,
-		"ilo": Ilo,
-		"ind": Ind,
-		"ita": Ita,
-		"jav": Jav,
-		"jpn": Jpn,
-		"kan": Kan,
-		"kat": Kat,
-		"khm": Khm,
-		"kin": Kin,
-		"kor": Kor,
-		"kur": Kur,
-		"lav": Lav,
-		"lit": Lit,
-		"mai": Mai,
-		"mal": Mal,
-		"mar": Mar,
-		"mkd": Mkd,
-		"mlg": Mlg,
-		"mya": Mya,
-		"nep": Nep,
-		"nld": Nld,
-		"nno": Nno,
-		"nob": Nob,
-		"nya": Nya,
-		"ori": Ori,
-		"orm": Orm,
-		"pan": Pan,
-		"pes": Pes,
-		"pol": Pol,
-		"por": Por,
-		"ron": Ron,
-		"run": Run,
-		"rus": Rus,
-		"sin": Sin,
-		"skr": Skr,
-		"slv": Slv,
-		"sna": Sna,
-		"som": Som,
-		"spa": Spa,
-		"srp": Srp,
-		"swe": Swe,
-		"tam": Tam,
-		"tel": Tel,
-		"tgl": Tgl,
-		"tha": Tha,
-		"tir": Tir,
-		"tuk": Tuk,
-		"tur": Tur,
-		"uig": Uig,
-		"ukr": Ukr,
-		"urd": Urd,
-		"uzb": Uzb,
-		"vie": Vie,
-		"ydd": Ydd,
-		"yor": Yor,
-		"zul": Zul,
-	}
-
-	if val, ok := lang[code]; ok {
-		return val
-	}
-
-	return -1
-}
+func CodeToLang(code string) Lang { _ = "STUB: not implemented"; return *new(Lang) }
 
 // Iso6391 returns ISO 639-1 code of Lang as a string.
-func (lang Lang) Iso6391() string {
-	return LangToStringShort(lang)
-}
+func (lang Lang) Iso6391() string { _ = "STUB: not implemented"; return "" }
 
 // LangToStringShort converts enum into ISO 639-1 code as a string.
 // Return empty string when there is no ISO 639-1 code.
 // Deprecated: LangToStringShort is deprected and exists for historical
 // compatibility. Please use `Lang.Iso6391()` instead.
-func LangToStringShort(lang Lang) string {
-	langMap := map[Lang]string{
-		Afr: "af",
-		Aka: "ak",
-		Amh: "am",
-		Arb: "ar",
-		Azj: "az", // Azerbaijani iso 639-3 is aze, iso 639-1 az
-		Bel: "be",
-		Ben: "bn",
-		Bho: "bh",
-		Bul: "bg",
-		Ceb: "", // No iso 639-1 code
-		Ces: "cs",
-		Cmn: "zh", // No iso 639-1, but http://www.loc.gov/standards/iso639-2/faq.html#24
-		Dan: "da",
-		Deu: "de",
-		Ell: "el",
-		Eng: "en",
-		Epo: "eo",
-		Est: "et",
-		Fin: "fi",
-		Fra: "fr",
-		Guj: "gu",
-		Hat: "ht",
-		Hau: "ha",
-		Heb: "he",
-		Hin: "hi",
-		Hrv: "hr",
-		Hun: "hu",
-		Ibo: "ig",
-		Ilo: "", // No iso639-1
-		Ind: "id",
-		Ita: "it",
-		Jav: "jv",
-		Jpn: "ja",
-		Kan: "kn",
-		Kat: "ka",
-		Khm: "km",
-		Kin: "rw",
-		Kor: "ko",
-		Kur: "ku",
-		Lav: "lv",
-		Lit: "lt",
-		Mai: "", // No iso639-1
-		Mal: "ml",
-		Mar: "mr",
-		Mkd: "mk",
-		Mlg: "mg",
-		Mya: "my",
-		Nep: "ne",
-		Nld: "nl",
-		Nno: "nn",
-		Nob: "nb",
-		Nya: "ny",
-		Ori: "or",
-		Orm: "om",
-		Pan: "pa",
-		Pes: "", // No iso639-1
-		Pol: "pl",
-		Por: "pt",
-		Ron: "ro",
-		Run: "rn",
-		Rus: "ru",
-		Sin: "si",
-		Skr: "", // No iso639-1
-		Slv: "sl",
-		Sna: "sn",
-		Som: "so",
-		Spa: "es",
-		Srp: "sr",
-		Swe: "sv",
-		Tam: "ta",
-		Tel: "te",
-		Tgl: "tl",
-		Tha: "th",
-		Tir: "ti",
-		Tuk: "tk",
-		Tur: "tr",
-		Uig: "ug",
-		Ukr: "uk",
-		Urd: "ur",
-		Uzb: "uz",
-		Vie: "vi",
-		Ydd: "", // No iso639-1
-		Yor: "yo",
-		Zul: "zu",
-	}
+func LangToStringShort(lang Lang) string { _ = "STUB: not implemented"; return "" }
 
-	if val, ok := langMap[lang]; ok {
-		return val
-	}
+// Azerbaijani iso 639-3 is aze, iso 639-1 az
 
-	return ""
-}
+// No iso 639-1 code
+
+// No iso 639-1, but http://www.loc.gov/standards/iso639-2/faq.html#24
+
+// No iso639-1
+
+// No iso639-1
+
+// No iso639-1
+
+// No iso639-1
+
+// No iso639-1
 
 // Iso6393 returns ISO 639-3 code of Lang as a string.
-func (lang Lang) Iso6393() string {
-	return LangToString(lang)
-}
+func (lang Lang) Iso6393() string { _ = "STUB: not implemented"; return "" }
 
 // LangToString converts enum into ISO 639-3 code as a string.
 // Deprecated: LangToString is deprected and exists for historical
 // compatibility. Please use `Lang.Iso6393()` instead.
-func LangToString(lang Lang) string {
-	langMap := map[Lang]string{
-		Afr: "afr",
-		Aka: "aka",
-		Amh: "amh",
-		Arb: "arb",
-		Azj: "azj",
-		Bel: "bel",
-		Ben: "ben",
-		Bho: "bho",
-		Bul: "bul",
-		Ceb: "ceb",
-		Ces: "ces",
-		Cmn: "cmn",
-		Dan: "dan",
-		Deu: "deu",
-		Ell: "ell",
-		Eng: "eng",
-		Epo: "epo",
-		Est: "est",
-		Fin: "fin",
-		Fra: "fra",
-		Guj: "guj",
-		Hat: "hat",
-		Hau: "hau",
-		Heb: "heb",
-		Hin: "hin",
-		Hrv: "hrv",
-		Hun: "hun",
-		Ibo: "ibo",
-		Ilo: "ilo",
-		Ind: "ind",
-		Ita: "ita",
-		Jav: "jav",
-		Jpn: "jpn",
-		Kan: "kan",
-		Kat: "kat",
-		Khm: "khm",
-		Kin: "kin",
-		Kor: "kor",
-		Kur: "kur",
-		Lav: "lav",
-		Lit: "lit",
-		Mai: "mai",
-		Mal: "mal",
-		Mar: "mar",
-		Mkd: "mkd",
-		Mlg: "mlg",
-		Mya: "mya",
-		Nep: "nep",
-		Nld: "nld",
-		Nno: "nno",
-		Nob: "nob",
-		Nya: "nya",
-		Ori: "ori",
-		Orm: "orm",
-		Pan: "pan",
-		Pes: "pes",
-		Pol: "pol",
-		Por: "por",
-		Ron: "ron",
-		Run: "run",
-		Rus: "rus",
-		Sin: "sin",
-		Skr: "skr",
-		Slv: "slv",
-		Sna: "sna",
-		Som: "som",
-		Spa: "spa",
-		Srp: "srp",
-		Swe: "swe",
-		Tam: "tam",
-		Tel: "tel",
-		Tgl: "tgl",
-		Tha: "tha",
-		Tir: "tir",
-		Tuk: "tuk",
-		Tur: "tur",
-		Uig: "uig",
-		Ukr: "ukr",
-		Urd: "urd",
-		Uzb: "uzb",
-		Vie: "vie",
-		Ydd: "ydd",
-		Yor: "yor",
-		Zul: "zul",
-	}
-
-	if val, ok := langMap[lang]; ok {
-		return val
-	}
-
-	return ""
-}
+func LangToString(lang Lang) string { _ = "STUB: not implemented"; return "" }
 
 // String returns the human-readable name of the language as a string.
-func (lang Lang) String() string {
-	if val, ok := Langs[lang]; ok {
-		return val
-	}
-
-	return ""
-}
+func (lang Lang) String() string { _ = "STUB: not implemented"; return "" }
 
 // Langs represents a map of Lang to language name.
 var Langs = map[Lang]string{
@@ -491,10 +218,10 @@ var Langs = map[Lang]string{
 	Zul: "Zulu",
 }
 
-//langProfileList ...
+// langProfileList ...
 type langProfileList map[Lang][]string
 
-//LatinLangs ...
+// LatinLangs ...
 var latinLangs = langProfileList{
 	Spa: []string{" de", "os ", "de ", " la", "la ", " y ", " a ", "es ", "ón ", "ión", "rec", "ere", "der", " co", "e l", "el ", "en ", "ien", "cho", "ent", "ech", "ció", "aci", "o a", "a p", " el", "a l", "al ", "as ", "e d", " en", "na ", "ona", "s d", "da ", "nte", " to", "ad ", "ene", "con", " pr", " su", "tod", " se", "ho ", "los", " pe", "per", "ers", " lo", "o d", " ti", "cia", "n d", "cio", " es", "ida", "res", "a t", "tie", "ion", "rso", "te ", "do ", " in", "son", " re", " li", "to ", "dad", "tad", "e s", "est", "pro", "que", "men", " po", "a e", "oda", "nci", " qu", " un", "ue ", "ne ", "n e", "s y", "lib", "su ", " na", "s e", "nac", "ia ", "e e", "tra", " pa", "or ", "ado", "a d", "nes", "ra ", "se ", "ual", "a c", "er ", "por", "com", "nal", "rta", "a s", "ber", " o ", "one", "s p", "dos", "rá ", "sta", "les", "des", "ibe", "ser", "era", "ar ", "ert", "ter", " di", "ale", "l d", "nto", "hos", "del", "ica", "a a", "s n", "n c", "oci", "imi", "io ", "o e", "re ", "y l", "e c", "ant", "cci", " as", "las", "par", "ame", " cu", "ici", "ara", "enc", "s t", "ndi", " so", "o s", "mie", "tos", "una", "bre", "dic", "cla", "s l", "e a", "l p", "pre", "ntr", "o t", "ial", "y a", "nid", "n p", "a y", "man", "omo", "so ", "n l", " al", "ali", "s a", "no ", " ig", "s s", "e p", "nta", "uma", "ten", "gua", "ade", "y e", "soc", "mo ", " fu", "igu", "o p", "n t", "hum", "d d", "ran", "ria", "y d", "ada", "tiv", "l e", "cas", " ca", "vid", "l t", "s c", "ido", "das", "dis", "s i", " hu", "s o", "nad", "fun", " ma", "rac", "nda", "eli", "sar", "und", " ac", "uni", "mbr", "a u", "die", "e i", "qui", "a i", " ha", "lar", " tr", "odo", "ca ", "tic", "o y", "cti", "lid", "ori", "ndo", "ari", " me", "ta ", "ind", "esa", "cua", "un ", "ier", "tal", "esp", "seg", "ele", "ons", "ito", "ont", "iva", "s h", "d y", "nos", "ist", "rse", " le", "cie", "ide", "edi", "ecc", "ios", "l m", "r e", "med", "tor", "sti", "n a", "rim", "uie", "ple", "tri", "ibr", "sus", "lo ", "ect", "pen", "y c", "an ", "e h", "n s", "ern", "tar", "l y", "egu", "gur", "ura", "int", "ond", "mat", "l r", "r a", "isf", "ote"},
 	Eng: []string{" th", "the", " an", "he ", "nd ", "and", "ion", " of", "of ", "tio", " to", "to ", "on ", " in", "al ", "ati", "igh", "ght", "rig", " ri", "or ", "ent", "as ", "ed ", "is ", "ll ", "in ", " be", "e r", "ne ", "one", "ver", "all", "s t", "eve", "t t", " fr", "s a", " ha", " re", "ty ", "ery", " or", "d t", " pr", "ht ", " co", " ev", "e h", "e a", "ng ", "ts ", "his", "ing", "be ", "yon", " sh", "ce ", "ree", "fre", "ryo", "n t", "her", "men", "nat", "sha", "pro", "nal", "y a", "has", "es ", "for", " hi", "hal", "f t", "n a", "n o", "nt ", " pe", "s o", " fo", "d i", "nce", "er ", "ons", "res", "e s", "ect", "ity", "ly ", "l b", "ry ", "e e", "ers", "e i", "an ", "e o", " de", "cti", "dom", "edo", "eed", "hts", "ter", "ona", "re ", " no", " wh", " a ", " un", "d f", " as", "ny ", "l a", "e p", "ere", " en", " na", " wi", "nit", "nte", "d a", "any", "ted", " di", "ns ", "sta", "th ", "per", "ith", "e t", "st ", "e c", "y t", "om ", "soc", " ar", "ch ", "t o", "d o", "nti", "s e", "equ", "ve ", "oci", "man", " fu", "ote", "oth", "ess", " al", " ac", "wit", "ial", " ma", "uni", " se", "rea", " so", " on", "lit", "int", "r t", "y o", "enc", "thi", "ual", "t a", " eq", "tat", "qua", "ive", " st", "ali", "e w", "l o", "are", "f h", "con", "te ", "led", " is", "und", "cia", "e f", "le ", " la", "y i", "uma", "by ", " by", "hum", "f a", "ic ", " hu", "ave", "ge ", "r a", " wo", "o a", "ms ", "com", " me", "eas", "s d", "tec", " li", "n e", "en ", "rat", "tit", "ple", "whe", "ate", "o t", "s r", "t f", "rot", " ch", "cie", "dis", "age", "ary", "o o", "anc", "eli", "no ", " fa", " su", "son", "inc", "at ", "nda", "hou", "wor", "t i", "nde", "rom", "oms", " ot", "g t", "eme", "tle", "iti", "gni", "s w", "itl", "duc", "d w", "whi", "act", "hic", "aw ", "law", " he", "ich", "min", "imi", "ort", "o s", "se ", "e b", "ntr", "tra", "edu", "oun", "tan", "e d", "nst", "l p", "d n", "ld ", "nta", "s i", "ble", "n p", " pu", "n s", " at", "ily", "rth", "tho", "ful", "ssi", "der", "o e", "cat", "uca", "unt", "ien", " ed", "o p", "h a", "era", "ind", "pen", "sec", "n w", "omm", "r s"},
